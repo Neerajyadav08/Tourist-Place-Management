@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration</title>
+  <style>
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    
+    nav {
+      background-color: #e29f9f; 
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 15px 0;
+      text-align: center;
+      z-index: 1000;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 20px;
+      font-size: 18px;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #413f3a; 
+    }
+
+    
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f7;
+      padding-top: 80px; 
+    }
+
+    
+    .form-container {
+      max-width: 500px;
+      background: #ffffff;
+      margin: 40px auto;
+      padding: 25px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .form-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #004080;
+    }
+
+    
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #aaa;
+      border-radius: 5px;
+      transition: border 0.3s;
+    }
+
+    input:focus,
+    select:focus {
+      border: 2px solid #004080;
+      outline: none;
+    }
+
+    
+    .options {
+      margin-bottom: 15px;
+    }
+
+    .options label {
+      font-weight: normal;
+      margin-right: 15px;
+    }
+
+    
+    button {
+      background: #899eb3;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 16px;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #ff6600;
+    }
+  </style>
+</head>
+<body>
+
+  
+  <nav>
+    <a href="https://www.yadav.com">Home</a>
+    <a href="https://www.wikipedia.org">Register</a>
+    <a href="https://www.google.com">Gallery</a>
+  </nav>
+
+  
+  <div class="form-container">
+    <h2>Student Registration Form</h2>
+    <form>
+      
+      <label for="name">Student Name:</label>
+      <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+      
+      <label for="roll">Roll Number:</label>
+      <input type="number" id="roll" name="roll" placeholder="Enter roll number" required>
+
+      
+      <label for="dept">Department:</label>
+      <select id="dept" name="dept">
+        <option value="cse">Computer Science</option>
+        <option value="ece">Electronics</option>
+        <option value="mech">Mechanical</option>
+      </select>
+
+      
+      <label>Year of Study:</label>
+      <div class="options">
+        <label><input type="radio" name="year" value="1st"> 1st Year</label>
+        <label><input type="radio" name="year" value="2nd"> 2nd Year</label>
+        <label><input type="radio" name="year" value="3rd"> 3rd Year</label>
+        <label><input type="radio" name="year" value="4th"> 4th Year</label>
+      </div>
+
+      
+      <label>Hobbies:</label>
+      <div class="options">
+        <label><input type="checkbox" name="hobby" value="reading"> Reading</label>
+        <label><input type="checkbox" name="hobby" value="sports"> Sports</label>
+        <label><input type="checkbox" name="hobby" value="music"> Music</label>
+      </div>
+
+      
+      <button type="submit">Register</button>
+    </form>
+  </div>
+
+</body>
+</html>

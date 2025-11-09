@@ -1,0 +1,125 @@
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| batch14            |
+| company            |
+| information_schema |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+6 rows in set (0.15 sec)
+
+mysql> use batch14;
+Database changed
+mysql> show tables;
++-------------------+
+| Tables_in_batch14 |
++-------------------+
+| a                 |
+| employee          |
+| employee11        |
+| student           |
+| students          |
++-------------------+
+5 rows in set (0.04 sec)
+
+mysql> CREATE TABLE places (
+    ->     id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     name VARCHAR(100),
+    ->     state VARCHAR(50),
+    ->     category VARCHAR(50)
+    -> );
+Query OK, 0 rows affected (0.13 sec)
+
+mysql> INSERT INTO places (name, state, category) VALUES ('Manali', 'Himachal Pradesh', 'Hill');
+Query OK, 1 row affected (0.03 sec)
+
+mysql> INSERT INTO places (name, state, category) VALUES ('Shimla', 'Himachal Pradesh', 'Hill');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO places (name, state, category) VALUES ('Mussoorie', 'Uttarakhand', 'Hill');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO places (name, state, category) VALUES ('Ooty', 'Tamil Nadu', 'Hill');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO places (name, state, category) VALUES ('Munnar', 'Kerala', 'Hill');
+Query OK, 1 row affected (0.00 sec)
+
+mysql>
+mysql> INSERT INTO places (name, state, category) VALUES ('Goa Beach', 'Goa', 'Beach');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO places (name, state, category) VALUES ('Marina Beach', 'Tamil Nadu', 'Beach');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO places (name, state, category) VALUES ('Kovalam', 'Kerala', 'Beach');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO places (name, state, category) VALUES ('Puri Beach', 'Odisha', 'Beach');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO places (name, state, category) VALUES ('Radhanagar Beach', 'Andaman & Nicobar', 'Beach');
+Query OK, 1 row affected (0.00 sec)
+
+mysql>
+mysql> INSERT INTO places (name, state, category) VALUES ('Taj Mahal', 'Uttar Pradesh', 'Heritage');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO places (name, state, category) VALUES ('Red Fort', 'Delhi', 'Heritage');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO places (name, state, category) VALUES ('Qutub Minar', 'Delhi', 'Heritage');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO places (name, state, category) VALUES ('Fatehpur Sikri', 'Uttar Pradesh', 'Heritage');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO places (name, state, category) VALUES ('Hampi', 'Karnataka', 'Heritage');
+Query OK, 1 row affected (0.00 sec)
+
+mysql>
+mysql> INSERT INTO places (name, state, category) VALUES ('Darjeeling', 'West Bengal', 'Hill');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO places (name, state, category) VALUES ('Lonavala', 'Maharashtra', 'Hill');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO places (name, state, category) VALUES ('Juhu Beach', 'Maharashtra', 'Beach');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO places (name, state, category) VALUES ('Gateway of India', 'Maharashtra', 'Heritage');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO places (name, state, category) VALUES ('Ajanta Caves', 'Maharashtra', 'Heritage');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from places;
++----+------------------+-------------------+----------+
+| id | name             | state             | category |
++----+------------------+-------------------+----------+
+|  1 | Manali           | Himachal Pradesh  | Hill     |
+|  2 | Shimla           | Himachal Pradesh  | Hill     |
+|  3 | Mussoorie        | Uttarakhand       | Hill     |
+|  4 | Ooty             | Tamil Nadu        | Hill     |
+|  5 | Munnar           | Kerala            | Hill     |
+|  6 | Goa Beach        | Goa               | Beach    |
+|  7 | Marina Beach     | Tamil Nadu        | Beach    |
+|  8 | Kovalam          | Kerala            | Beach    |
+|  9 | Puri Beach       | Odisha            | Beach    |
+| 10 | Radhanagar Beach | Andaman & Nicobar | Beach    |
+| 11 | Taj Mahal        | Uttar Pradesh     | Heritage |
+| 12 | Red Fort         | Delhi             | Heritage |
+| 13 | Qutub Minar      | Delhi             | Heritage |
+| 14 | Fatehpur Sikri   | Uttar Pradesh     | Heritage |
+| 15 | Hampi            | Karnataka         | Heritage |
+| 16 | Darjeeling       | West Bengal       | Hill     |
+| 17 | Lonavala         | Maharashtra       | Hill     |
+| 18 | Juhu Beach       | Maharashtra       | Beach    |
+| 19 | Gateway of India | Maharashtra       | Heritage |
+| 20 | Ajanta Caves     | Maharashtra       | Heritage |
++----+------------------+-------------------+----------+
+20 rows in set (0.00 sec)

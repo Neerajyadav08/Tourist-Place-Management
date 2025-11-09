@@ -1,0 +1,132 @@
+SQL
+ 
+ QNO 3:-(2 marks)
+
+
+Create a table employees with the following columns:
+id (INT, PRIMARY KEY, AUTO_INCREMENT)
+name (VARCHAR(50))
+age (INT)
+salary (DECIMAL(10,2))
+department (VARCHAR(50))
+Insert at least 5 records into the employees table.
+Write queries to:
+Find employees whose age is IN (25, 30, 35, 40, 45).
+Find employees whose salary is IN (30000, 50000, 70000, 100000).
+Find employees whose department is IN ('IT', 'HR', 'Sales').
+Find employees whose age is NOT IN (22, 25, 28, 30).
+Find employees whose salary is NOT IN (45000, 60000, 75000).
+Find employees whose department is NOT IN ('Marketing', 'Finance')
+
+ 
+
+
+
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| batch14            |
+| company            |
+| information_schema |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+6 rows in set (0.00 sec)
+
+mysql> use company;
+Database changed
+mysql> create table employees (
+    ->     id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     name VARCHAR(50),
+    ->     age INT,
+    ->     salary DECIMAL(10,2),
+    ->     department VARCHAR(50)
+    -> );
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> INSERT INTO employees (name, age, salary, department) VALUES
+    -> ('neeraj', 25, 50000, 'IT'),
+    -> ('shivam', 30, 70000, 'HR'),
+    -> ('harsh', 35, 60000, 'Sales'),
+    -> ('deepak', 28, 45000, 'Marketing'),
+    -> ('ritesh', 40, 100000, 'Finance');
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> select * from employees WHERE age IN (25, 30, 35, 40, 45);
++----+--------+------+-----------+------------+
+| id | name   | age  | salary    | department |
++----+--------+------+-----------+------------+
+|  1 | neeraj |   25 |  50000    | IT         |
+|  2 | shivam |   30 |  70000    | HR         |
+|  3 | harsh  |   35 |  60000    | Sales      |
+|  5 | ritesh |   40 | 100000    | Finance    |
++----+--------+------+-----------+------------+
+4 rows in set (0.02 sec)
+
+mysql> select * from employees WHERE salary IN (30000, 50000, 70000, 100000);
++----+--------+------+-----------+------------+
+| id | name   | age  | salary    | department |
++----+--------+------+-----------+------------+
+|  1 | neeraj |   25 |  50000    | IT         |
+|  2 | shivam |   30 |  70000    | HR         |
+|  5 | ritesh |   40 | 100000    | Finance    |
++----+--------+------+-----------+------------+
+3 rows in set (0.00 sec)
+
+mysql> select * from employees WHERE department IN ('IT', 'HR', 'Sales');
++----+--------+------+----------+------------+
+| id | name   | age  | salary   | department |
++----+--------+------+----------+------------+
+|  1 | neeraj |   25 | 50000    | IT         |
+|  2 | shivam |   30 | 70000    | HR         |
+|  3 | harsh  |   35 | 60000    | Sales      |
++----+--------+------+----------+------------+
+3 rows in set (0.02 sec)
+
+mysql> select * from employees WHERE age NOT IN (22, 25, 28, 30);
++----+--------+------+-----------+------------+
+| id | name   | age  | salary    | department |
++----+--------+------+-----------+------------+
+|  3 | harsh  |   35 |  60000    | Sales      |
+|  5 | ritesh |   40 | 100000    | Finance    |
++----+--------+------+-----------+------------+
+2 rows in set (0.00 sec)
+
+mysql> select * from employees WHERE salary NOT IN (45000, 60000, 75000);
++----+--------+------+-----------+------------+
+| id | name   | age  | salary    | department |
++----+--------+------+-----------+------------+
+|  1 | neeraj |   25 |  50000    | IT         |
+|  2 | shivam |   30 |  70000    | HR         |
+|  5 | ritesh |   40 | 100000    | Finance    |
++----+--------+------+-----------+------------+
+3 rows in set (0.00 sec)
+
+mysql> select * from employees WHERE department NOT IN ('Marketing', 'Finance');
++----+--------+------+----------+------------+
+| id | name   | age  | salary   | department |
++----+--------+------+----------+------------+
+|  1 | neeraj |   25 | 50000    | IT         |
+|  2 | shivam |   30 | 70000    | HR         |
+|  3 | harsh  |   35 | 60000    | Sales      |
++----+--------+------+----------+------------+
+3 rows in set (0.00 sec)
+
+mysql> select * from employees;
++----+--------+------+-----------+------------+
+| id | name   | age  | salary    | department |
++----+--------+------+-----------+------------+
+|  1 | neeraj |   25 |  50000    | IT         |
+|  2 | shivam |   30 |  70000    | HR         |
+|  3 | harsh  |   35 |  60000    | Sales      |
+|  4 | deepak |   28 |  45000    | Marketing  |
+|  5 | ritesh |   40 | 100000    | Finance    |
++----+--------+------+-----------+------------+
+5 rows in set (0.00 sec)
+
+
+
